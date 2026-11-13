@@ -228,4 +228,18 @@ class RiviumTraceConfigTest {
         assertTrue(copy.debug)
         assertEquals(original.apiKey, copy.apiKey)
     }
+
+    // --- Release health ---
+
+    @Test
+    fun `release health is on by default`() {
+        assertTrue(RiviumTraceConfig(apiKey = "rv_live_test").enableReleaseHealth)
+        assertTrue(RiviumTraceConfig.Builder("rv_live_test").build().enableReleaseHealth)
+    }
+
+    @Test
+    fun `release health can be turned off`() {
+        assertFalse(RiviumTraceConfig(apiKey = "rv_live_test", enableReleaseHealth = false).enableReleaseHealth)
+        assertFalse(RiviumTraceConfig.Builder("rv_live_test").enableReleaseHealth(false).build().enableReleaseHealth)
+    }
 }
